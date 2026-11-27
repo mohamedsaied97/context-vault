@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export default function Vault({ token, onLogout }) {
   const [entries, setEntries] = useState([]);
@@ -14,7 +15,7 @@ export default function Vault({ token, onLogout }) {
   }, []);
 
   const fetchEntries = async () => {
-    const res = await fetch('http://localhost:5000/api/entries', {
+    const res = await fetch(`${API_URL}/api/entries`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (res.ok) {
@@ -25,7 +26,7 @@ export default function Vault({ token, onLogout }) {
 
   const handleAdd = async (e) => {
     e.preventDefault();
-    const res = await fetch('http://localhost:5000/api/entries', {
+    const res = await fetch(`${API_URL}/api/entries`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -50,7 +51,7 @@ export default function Vault({ token, onLogout }) {
   };
 
   const handleToggleMastered = async (id) => {
-    const res = await fetch(`http://localhost:5000/api/entries/${id}`, {
+    const res = await fetch(`${API_URL}/api/entries`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${token}` },
     });
