@@ -39,8 +39,8 @@ router.patch('/:id', authenticateToken, async (req, res) => {
   const { id } = req.params;
   try {
     const result = await pool.query(
-      `UPDATE entries SET is_mastered = NOT is_mastered
-       WHERE id = $1 AND user_id = $2 RETURNING *`,
+      `UPDATE entries SET is_mastered = NOT COALESCE(is_mastered, false)
+      WHERE id = $1 AND user_id = $2 RETURNING *`,
       [id, req.user.userId]
     );
     if (result.rows.length === 0) {
