@@ -27,3 +27,24 @@ A full-stack web application designed for language learners to save, organize, a
    ```bash
    git clone [https://github.com/mohamedsaied97/context-vault.git](https://github.com/mohamedsaied97/context-vault.git)
    cd context-vault
+   ```
+
+2. **Setup the Backend (`server`):**
+   ```bash
+   cd server
+   npm install
+   ```
+   Create a `.env` file in the `server` directory with your `DATABASE_URL` and `JWT_SECRET`, then run:
+   ```bash
+   npm start
+   ```
+
+3. **Setup the Frontend (`client`):**
+   ```bash
+   cd client
+   npm install
+   ```
+   Create a `.env` file in the `client` directory with `VITE_API_URL=http://localhost:5000`, then run:
+   ```bash
+   npm run dev
+   ```
