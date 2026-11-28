@@ -26,6 +26,14 @@ export default function Vault({ token, onLogout }) {
 
   const handleAdd = async (e) => {
     e.preventDefault();
+    const isDuplicate = entries.some(
+      (item) => item.sentence.trim().toLowerCase() === sentence.trim().toLowerCase()
+    );
+
+    if (isDuplicate) {
+      alert('This sentence is already in your Vault!');
+      return;
+    }
     const res = await fetch(`${API_URL}/api/entries`, {
       method: 'POST',
       headers: {
