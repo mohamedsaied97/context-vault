@@ -63,7 +63,7 @@ export default function Vault({ token, onLogout }) {
   };
 
   const handleDelete = async (id) => {
-    const res = await fetch(`http://localhost:5000/api/entries/${id}`, {
+    const res = await fetch(`${API_URL}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
