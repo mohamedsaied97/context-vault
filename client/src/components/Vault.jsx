@@ -51,7 +51,7 @@ export default function Vault({ token, onLogout }) {
   };
 
   const handleToggleMastered = async (id) => {
-    const res = await fetch(`${API_URL}/api/entries`, {
+    const res = await fetch(`${API_URL}/api/entries/${id}`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -63,7 +63,7 @@ export default function Vault({ token, onLogout }) {
   };
 
   const handleDelete = async (id) => {
-    const res = await fetch(`${API_URL}`, {
+    const res = await fetch(`${API_URL}/api/entries/${id}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
