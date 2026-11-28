@@ -22,17 +22,6 @@ router.get('/', authenticateToken, async (req, res) => {
 router.post('/', authenticateToken, async (req, res) => {
   const { sentence, source, context_tag, notes } = req.body;
   try {
-    // Prevent duplicate entries for the same user (case-insensitive & trimmed)
-    const existing = await pool.query(
-      `SELECT id FROM entries 
-       WHERE user_id = $1 AND LOWER(TRIM(sentence)) = LOWER(TRIM($2))`,
-      [req.user.userId, sentence]
-    );
-
-    if (existing.rows.length > 0) {
-      return res.status(409).json({ error: 'This sentence already exists in your vault.' });
-    }
-
     const result = await pool.query(
       `INSERT INTO entries (user_id, sentence, source, context_tag, notes)
        VALUES ($1, $2, $3, $4, $5) RETURNING *`,
@@ -40,6 +29,10 @@ router.post('/', authenticateToken, async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
+    // PostgreSQL unique violation error code
+    if (err.code === '23505') {
+      return res.status(409).json({ error: 'This sentence already exists in your vault.' });
+    }
     console.error(err.message);
     res.status(500).json({ error: 'Failed to save entry.' });
   }
